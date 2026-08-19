@@ -304,8 +304,8 @@ def main():
       payload['workflow']['genome_annotation'] = args.genome_annotation
 
     # pass `info` dict from seq_experiment payload to new payload
-    if 'info' in analysis_dict.keys():
-      payload.pop('info')
+    #if 'info' in analysis_dict.keys():
+    #  payload.pop('info')
 
     if 'library_strategy' in payload['experiment']:
       experimental_strategy = payload['experiment'].pop('library_strategy')

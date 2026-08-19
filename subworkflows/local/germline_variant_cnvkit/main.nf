@@ -111,12 +111,12 @@ workflow GERMLINE_VARIANT_CNVKIT {
         //If Local is true, will be published into "output_dir" directory
         if (params.local==false){
             //Upload variants
-            //UP_VARIANT(PAYLOAD_VARIANTS.out.payload_files)
-            //UP_SUPPLEMENT(PAYLOAD_SUPPLEMENT.out.payload_files)
+            UP_VARIANTS(PAYLOAD_VARIANTS.out.payload_files)
+            UP_SUPPLEMENT(PAYLOAD_SUPPLEMENT.out.payload_files)
             if (params.cleanup){
                 CLEANUP(
                     ch_cleanup.collect(),
-                    UP_VARIANT.out.analysis_id.mix(UP_SUPPLEMENT.out.analysis_id).collect()
+                    UP_VARIANTS.out.analysis_id.mix(UP_SUPPLEMENT.out.analysis_id).collect()
                     )
             }
         } else {
